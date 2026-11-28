@@ -2,14 +2,14 @@ import json
 import struct
 from pathlib import Path
 
-folder = Path("mouse_9")
-source = folder / "data1.bin"
+folder = Path("mouse_22")
+source = folder / "data16.bin"
 destination = folder / "preview_50frames.bin"
 
 sequence = json.loads((folder / "sequence.json").read_text())
 angles_per_frame = int(sequence["nbAngles"])
 first_frame = 100
-frames_to_keep = 50
+frames_to_keep = 100
 
 with source.open("rb") as f:
     header = f.read(12)

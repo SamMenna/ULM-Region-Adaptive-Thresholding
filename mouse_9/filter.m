@@ -79,12 +79,20 @@ for k = 1:nbAngles
         squeeze(iq(:, :, k, :)), xgrid, zgrid, txdel{k}, ParamBF);
     iqBeamformed = iqBeamformed + angleResult;
 end
-
+e = squeeze(sum(abs(iqBeamformed).^2, [1 2]));
+c = zeros(frameCount-1,1);
+for t = 1:frameCount-1
+    a = abs(iqBeamformed(:,:,t)); b = abs(iqBeamformed(:,:,t+1));
+    r = corrcoef(a(:), b(:)); c(t) = r(1,2);
+end
+figure; subplot(2,1,1); plot(e,'o-'); title('Energy per frame');
+subplot(2,1,2); plot(c,'o-'); title('Similarity to next frame');
 % Suppress the strongest slowly changing components across time.
 iqFlat = reshape(iqBeamformed, [], frameCount);
 [~, ~, eigVec] = svd(double(iqFlat' * iqFlat), 'econ');
+s = svd(iqFlat, 'econ'); figure; plot(20*log10(s/s(1)), 'o-'); xlabel('Layer'); ylabel('dB');
 
-nRemove = max(1, round(frameCount * 0.05));
+nRemove = 15; %max(1, round(frameCount * 0.05));
 if nRemove >= frameCount
     error('Not enough frames for the requested clutter filter.');
 end
