@@ -1,5 +1,7 @@
 # Region-Adaptive Thresholding for Microbubble Detection
 
+Developers: Mik Driver and Samuel Menna
+
 This project extends [IMPACT-L/ULMThresholdAnalysis](https://github.com/IMPACT-L/ULMThresholdAnalysis) with a frame-based microbubble detector for Ultrasound Localization Microscopy (ULM). We compare two thresholds on **real in vivo mouse data**:
 
 - **Global threshold:** one cutoff applied everywhere in the image.
